@@ -1,215 +1,215 @@
-import React, { useState } from 'react';
-import { Sun, Moon, CheckCircle, Rocket, Zap, MessageSquare, Code, Layout, Share2, ArrowRight, Globe, Database, Heart, Search, Mail, BarChart3 } from 'lucide-react';
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLUS HUMAN SCHOOL - Vibe Coding</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React & Babel CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <satyle>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .chat-bubble { position: relative; }
+        .chat-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border: 10px solid transparent;
+        }
+        .chat-left::after {
+            left: -10px;
+            border-right-color: inherit;
+            border-bottom-color: inherit;
+        }
+        .chat-right::after {
+            right: -10px;
+            border-left-color: #4f46e5;
+            border-bottom-color: #4f46e5;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 transition-colors duration-300">
+    <div id="root"></div>
 
-const App = () => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+    <script type="text/babel">
+        const { useState, useEffect } = React;
 
-  const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode);
-  };
+        const App = () => {
+            const [isDarkMode, setIsDarkMode] = useState(false);
 
-  const curriculum = [
-    {
-      week: "1주",
-      title: "Replit으로 3시간 만에 웹 서비스 완성",
-      goals: [
-        "AI와 대화하며 나만의 비즈니스 로직 설계하기",
-        "프롬프트만으로 반응형 화면(UI) 구현하기",
-        "클릭 한 번으로 전 세계 접속 가능한 URL 배포"
-      ],
-      icon: <Rocket className="w-6 h-6" />
-    },
-    {
-      week: "2주",
-      title: "AI 디버깅과 구글 검색 노출 전략",
-      goals: [
-        "오류 메시지를 AI에게 맡겨 즉시 수정하는 법",
-        "검색 엔진(SEO)이 좋아하는 사이트 구조 세팅",
-        "사용자 피드백을 반영한 서비스 개선 프로세스"
-      ],
-      icon: <Share2 className="w-6 h-6" />
-    },
-    {
-      week: "3주",
-      title: "나를 대신해 일하는 무인 자동화 시스템",
-      goals: [
-        "키워드 기반 블로그 및 SNS 콘텐츠 자동 생성",
-        "n8n/Make를 활용한 반복 업무 자동화 파이프라인",
-        "나의 업무 스타일을 학습한 전담 AI 에이전트 구축"
-      ],
-      icon: <Zap className="w-6 h-6" />
-    },
-    {
-      week: "4주",
-      title: "Claude Code로 전문 서비스 고도화",
-      goals: [
-        "복잡한 로직을 클로드 코드로 정교하게 마감하기",
-        "사용자 경험(UX)을 극대화하는 디테일 업그레이드",
-        "창직을 위한 최종 프로덕트 론칭 및 운영 전략"
-      ],
-      icon: <Code className="w-6 h-6" />
-    }
-  ];
+            useEffect(() => {
+                if (isDarkMode) {
+                    document.documentElement.classList.add('dark');
+                    document.body.style.backgroundColor = '#020617';
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    document.body.style.backgroundColor = '#ffffff';
+                }
+            }, [isDarkMode]);
 
-  const outcomes = [
-    {
-      title: "나만의 웹/앱 프로토타입",
-      desc: "Replit, 클로드 코드를 활용해 완성한 나만의 서비스 배포.",
-      icon: <Layout className="text-indigo-500" />
-    },
-    {
-      title: "무한 생산 AI 시스템",
-      desc: "콘텐츠 제작부터 응대까지 내 생산성을 높여줄 자동화 에이전트.",
-      icon: <MessageSquare className="text-indigo-500" />
-    },
-    {
-      title: "디지털 메이커 포트폴리오",
-      desc: "실제 운영 중인 서비스 URL과 배포 기록 확보.",
-      icon: <CheckCircle className="text-indigo-500" />
-    }
-  ];
+            const curriculum = [
+                { week: "1주", title: "Replit으로 3시간 만에 웹 서비스 완성", goals: ["AI와 비즈니스 로직 설계", "프롬프트로 UI 구현", "실시간 URL 배포"] },
+                { week: "2주", title: "AI 디버깅과 구글 검색 노출 전략", goals: ["AI 기반 오류 수정 전략", "SEO 최적화 세팅", "서비스 개선 프로세스"] },
+                { week: "3주", title: "나를 대신해 일하는 무인 자동화 시스템", goals: ["콘텐츠 자동 생성 시스템", "반복 업무 자동화 파이프라인", "전담 AI 에이전트 구축"] },
+                { week: "4주", title: "Claude Code로 전문 서비스 고도화", goals: ["복잡한 로직 정교화 마감", "UX 디테일 업그레이드", "창직 최종 프로덕트 론칭"] }
+            ];
 
-  const miniPortfolios = [
-    { title: "로컬 맛집 AI 지도", desc: "나만 아는 맛집 데이터를 지도 API와 연결한 미식 가이드", icon: <Globe size={18} /> },
-    { title: "스마트 가계부 봇", desc: "영수증 사진을 찍으면 카테고리별로 자동 분류해주는 비서", icon: <Database size={18} /> },
-    { title: "시니어 건강 다이어리", desc: "매일 컨디션을 기록하면 맞춤형 운동을 추천하는 웹 앱", icon: <Heart size={18} /> },
-    { title: "AI 법률 요약기", desc: "복잡한 정책 자금 공고문을 핵심만 뽑아 요약해주는 툴", icon: <Search size={18} /> },
-    { title: "자동 응대 CRM", desc: "고객 문의 유형을 분석해 최적의 답변 초안을 만드는 시스템", icon: <Mail size={18} /> },
-    { title: "커리어 포트폴리오 런처", desc: "경험 데이터를 입력하면 웹 포트폴리오로 즉시 변환", icon: <BarChart3 size={18} /> }
-  ];
+            const miniPortfolios = [
+                { title: "로컬 맛집 AI 지도", desc: "나만 아는 맛집 데이터를 지도 API와 연결한 미식 가이드", icon: "map" },
+                { title: "스마트 가계부 봇", desc: "영수증 사진을 찍으면 카테고리별로 자동 분류해주는 비서", icon: "database" },
+                { title: "시니어 건강 다이어리", desc: "매일 컨디션을 기록하면 맞춤형 운동을 추천하는 웹 앱", icon: "heart" },
+                { title: "AI 법률 요약기", desc: "복잡한 정책 자금 공고문을 핵심만 뽑아 요약해주는 툴", icon: "search" },
+                { title: "자동 응대 CRM", desc: "고객 문의 유형을 분석해 최적의 답변 초안을 만드는 시스템", icon: "mail" },
+                { title: "커리어 포트폴리오 런처", desc: "경험 데이터를 입력하면 웹 포트폴리오로 즉시 변환", icon: "bar-chart" }
+            ];
 
-  return (
-    <div className={`${isDarkMode ? 'dark' : ''}`}>
-      <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300 font-sans selection:bg-indigo-100 dark:selection:bg-indigo-900">
-        
-        {/* Header */}
-        <header className="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800">
-          <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div className="font-bold text-xl tracking-tighter text-indigo-600 dark:text-indigo-400">
-              PLUS HUMAN SCHOOL
-            </div>
-            <button 
-              onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            >
-              {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-          </div>
-        </header>
+            return (
+                <div className={isDarkMode ? 'dark' : ''}>
+                    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+                        
+                        {/* Header */}
+                        <header className="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800">
+                            <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+                                <div className="font-bold text-xl tracking-tighter text-indigo-600 dark:text-indigo-400">PLUS HUMAN SCHOOL</div>
+                                <button onClick={() => setIsDarkMode(!isDarkMode)} className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                                    {isDarkMode ? <i data-lucide="sun" className="w-5 h-5"></i> : <i data-lucide="moon" className="w-5 h-5"></i>}
+                                </button>
+                            </div>
+                        </header>
 
-        <main className="pt-32 pb-20 px-6">
-          {/* Hero Section */}
-          <section className="max-w-4xl mx-auto text-center mb-24">
-            <div className="inline-block px-4 py-1.5 mb-6 text-sm font-medium bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-full">
-              기술의 장벽을 넘어 메이커로 진화하기
-            </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-8 leading-tight tracking-tight">
-              내 아이디어를 실체로 만드는 <br />
-              <span className="text-indigo-600 dark:text-indigo-400">플러스 휴먼</span> 스튜디오
-            </h1>
-            <p className="text-lg md:text-xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-              복잡한 코딩 문법을 배울 시간은 없습니다. 하지만 우리에게는 직관이 있습니다. <br className="hidden md:block" />
-              이제 AI를 파트너로 삼아 말 한마디로 나만의 비즈니스를 시작하세요.
-            </p>
-          </section>
+                        <main className="pt-32 pb-20 px-6">
+                            {/* Hero Section */}
+                            <section className="max-w-4xl mx-auto text-center mb-24">
+                                <div className="inline-block px-4 py-1.5 mb-6 text-sm font-medium bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-full">
+                                    기술의 장벽을 넘어 메이커로 진화하기
+                                </div>
+                                <h1 className="text-4xl md:text-6xl font-bold mb-8 leading-tight tracking-tight">
+                                    내 아이디어를 실체로 만드는 <br />
+                                    <span className="text-indigo-600 dark:text-indigo-400">플러스 휴먼</span> 스튜디오
+                                </h1>
+                                <p className="text-lg md:text-xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed mb-12">
+                                    복잡한 코딩 문법을 배울 시간은 없습니다. 하지만 우리에게는 직관이 있습니다. <br className="hidden md:block" />
+                                    이제 AI를 파트너로 삼아 말 한마디로 나만의 비즈니스를 시작하세요.
+                                </p>
 
-          {/* Target Audience */}
-          <section className="max-w-5xl mx-auto mb-32">
-            <h2 className="text-2xl font-bold mb-10 text-center">이런 분께 강력 추천합니다</h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="p-8 rounded-3xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-                <h3 className="text-xl font-bold mb-4">지속 가능한 창직을 준비하는 분</h3>
-                <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-sm">
-                  나만의 디지털 프로덕트를 보유하여 독립적인 비즈니스 구조를 구축하고 싶은 1인 창업가에게 최적화되어 있습니다.
-                </p>
-              </div>
-              <div className="p-8 rounded-3xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-                <h3 className="text-xl font-bold mb-4">실전형 메이커를 꿈꾸는 분</h3>
-                <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-sm">
-                  머릿속에만 있던 아이디어를 대행사 없이 직접 구동되는 웹이나 앱으로 구현하고 싶은 실행력 있는 분들을 환영합니다.
-                </p>
-              </div>
-            </div>
-          </section>
+                                {/* Chat Style UI Section (Based on reference image) */}
+                                <div className="max-w-2xl mx-auto space-y-8 text-left mb-20">
+                                    <div className="flex flex-col items-start space-y-2">
+                                        <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-2xl rounded-bl-none max-w-[80%] text-sm md:text-base border border-slate-200 dark:border-slate-700">
+                                            "코딩 하나도 모르는데 저도 웹서비스 만들 수 있을까요?"
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-col items-end space-y-2">
+                                        <div className="bg-indigo-600 text-white p-4 rounded-2xl rounded-br-none max-w-[80%] text-sm md:text-base shadow-lg">
+                                            "그럼요! 문법 공부 대신 AI에게 'Vibe'를 전달하는 법만 배우면 됩니다. 3시간이면 첫 배포까지 가능해요."
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-col items-start space-y-2">
+                                        <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-2xl rounded-bl-none max-w-[80%] text-sm md:text-base border border-slate-200 dark:border-slate-700">
+                                            "내 경험을 비즈니스로 만들고 싶은데 어디서부터 시작하죠?"
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-col items-end space-y-2">
+                                        <div className="bg-indigo-600 text-white p-4 rounded-2xl rounded-br-none max-w-[80%] text-sm md:text-base shadow-lg">
+                                            "3주차에 구축할 '무인 자동화 시스템'이 그 답입니다. 당신이 잠든 사이에도 AI가 고객을 모으고 정보를 요약해줄 거예요."
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
 
-          {/* Outcomes */}
-          <section className="max-w-5xl mx-auto mb-32">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold mb-4">4주 후, 당신의 결과물</h2>
-              <p className="text-slate-500 dark:text-slate-400">단순 학습을 넘어 '진짜 작동하는' 시스템을 소유하게 됩니다.</p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-8">
-              {outcomes.map((item, idx) => (
-                <div key={idx} className="group p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all">
-                  <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center mb-6">
-                    {item.icon}
-                  </div>
-                  <h3 className="text-xl font-bold mb-3">{item.title}</h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
+                            {/* Target & Outcomes */}
+                            <section className="max-w-5xl mx-auto mb-32 grid md:grid-cols-2 gap-8">
+                                <div className="p-10 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
+                                    <h3 className="text-2xl font-bold mb-6">추천 대상</h3>
+                                    <ul className="space-y-4 text-slate-500 dark:text-slate-400">
+                                        <li className="flex gap-3"><i data-lucide="check" className="text-indigo-500 w-5 h-5 flex-shrink-0"></i> 나만의 디지털 프로덕트로 창직을 준비하는 분</li>
+                                        <li className="flex gap-3"><i data-lucide="check" className="text-indigo-500 w-5 h-5 flex-shrink-0"></i> 아이디어를 대행사 없이 직접 구현하고 싶은 메이커</li>
+                                        <li className="flex gap-3"><i data-lucide="check" className="text-indigo-500 w-5 h-5 flex-shrink-0"></i> 반복되는 운영 업무를 AI로 완전 자동화하고 싶은 분</li>
+                                    </ul>
+                                </div>
+                                <div className="p-10 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl shadow-slate-100 dark:shadow-none">
+                                    <h3 className="text-2xl font-bold mb-6">4주 후 결과물</h3>
+                                    <ul className="space-y-4 text-slate-500 dark:text-slate-400">
+                                        <li className="flex gap-3"><i data-lucide="layout" className="text-indigo-500 w-5 h-5 flex-shrink-0"></i> 실제 전 세계 배포된 나만의 웹 서비스</li>
+                                        <li className="flex gap-3"><i data-lucide="zap" className="text-indigo-500 w-5 h-5 flex-shrink-0"></i> 24시간 가동되는 무인 자동화 에이전트</li>
+                                        <li className="flex gap-3"><i data-lucide="file-text" className="text-indigo-500 w-5 h-5 flex-shrink-0"></i> 실전 운영 기록이 담긴 디지털 포트폴리오</li>
+                                    </ul>
+                                </div>
+                            </section>
 
-          {/* Curriculum */}
-          <section className="max-w-4xl mx-auto mb-32">
-            <h2 className="text-3xl font-bold mb-16 text-center">상세 커리큘럼</h2>
-            <div className="space-y-6">
-              {curriculum.map((item, idx) => (
-                <div key={idx} className="group relative p-8 rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-200 dark:hover:border-indigo-800 transition-all">
-                  <div className="flex flex-col md:flex-row md:items-start gap-6">
-                    <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-indigo-600 text-white flex flex-col items-center justify-center">
-                      <span className="text-[10px] font-bold opacity-70">WEEK</span>
-                      <span className="text-2xl font-bold leading-none">{idx + 1}</span>
+                            {/* Curriculum */}
+                            <section className="max-w-4xl mx-auto mb-32">
+                                <h2 className="text-3xl font-bold mb-16 text-center">상세 커리큘럼</h2>
+                                <div className="space-y-6">
+                                    {curriculum.map((item, idx) => (
+                                        <div key={idx} className="group p-8 rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-200 dark:hover:border-indigo-800 transition-all shadow-sm">
+                                            <div className="flex flex-col md:flex-row md:items-start gap-8">
+                                                <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-indigo-600 text-white flex flex-col items-center justify-center font-bold">
+                                                    <span className="text-[10px] opacity-70">WEEK</span>
+                                                    <span className="text-2xl leading-none">{idx + 1}</span>
+                                                </div>
+                                                <div className="flex-grow">
+                                                    <h3 className="text-xl font-bold mb-4">{item.title}</h3>
+                                                    <div className="flex flex-wrap gap-2">
+                                                        {item.goals.map((goal, gIdx) => (
+                                                            <span key={gIdx} className="px-3 py-1 bg-slate-50 dark:bg-slate-800 rounded-full text-xs text-slate-500 dark:text-slate-400">
+                                                                {goal}
+                                                            </span>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </section>
+
+                            {/* Mini Portfolio Grid (3x2 Section) */}
+                            <section className="max-w-5xl mx-auto mb-20">
+                                <div className="text-center mb-12">
+                                    <h2 className="text-2xl font-bold mb-2 uppercase tracking-widest text-indigo-600 dark:text-indigo-400">More Maker Projects</h2>
+                                    <p className="text-slate-400 text-sm">플러스 휴먼 스쿨에서 탄생할 수 있는 무한한 가능성들</p>
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                    {miniPortfolios.map((item, idx) => (
+                                        <div key={idx} className="p-6 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900/30 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all flex gap-4 items-start group">
+                                            <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 text-indigo-500 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform shadow-sm">
+                                                <i data-lucide={item.icon} className="w-5 h-5"></i>
+                                            </div>
+                                            <div>
+                                                <h4 className="font-bold text-sm mb-1">{item.title}</h4>
+                                                <p className="text-xs text-slate-500 dark:text-slate-400 leading-snug">{item.desc}</p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </section>
+                        </main>
+
+                        <footer className="py-12 text-center text-slate-400 text-xs border-t border-slate-100 dark:border-slate-900">
+                            <div className="font-bold text-indigo-500 mb-2 tracking-tight">PLUS HUMAN SCHOOL</div>
+                            © 2025 All rights reserved.
+                        </footer>
                     </div>
-                    <div className="flex-grow">
-                      <h3 className="text-xl font-bold mb-4 text-slate-800 dark:text-slate-100">{item.title}</h3>
-                      <ul className="grid grid-cols-1 gap-3">
-                        {item.goals.map((goal, gIdx) => (
-                          <li key={gIdx} className="flex items-center gap-3 text-slate-500 dark:text-slate-400 text-sm">
-                            <CheckCircle size={14} className="text-indigo-500 flex-shrink-0" />
-                            {goal}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
                 </div>
-              ))}
-            </div>
-          </section>
+            );
+        };
 
-          {/* Mini Portfolio Grid (Move to Bottom) */}
-          <section className="max-w-5xl mx-auto px-6 mb-20">
-            <div className="text-center mb-12">
-                <h2 className="text-2xl font-bold mb-2 uppercase tracking-widest text-indigo-600 dark:text-indigo-400">More Maker Projects</h2>
-                <p className="text-slate-400 text-sm">플러스 휴먼 스쿨에서 탄생할 수 있는 무한한 가능성들</p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {miniPortfolios.map((item, idx) => (
-                <div key={idx} className="p-5 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900/30 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors flex gap-4 items-start group">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 text-indigo-500 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                    {item.icon}
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm mb-1">{item.title}</h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-snug">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        </main>
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
 
-        <footer className="py-12 text-center text-slate-400 text-xs border-t border-slate-100 dark:border-slate-900">
-          <div className="font-bold text-indigo-500 mb-2 tracking-tight">PLUS HUMAN SCHOOL</div>
-          © 2025 All rights reserved.
-        </footer>
-      </div>
-    </div>
-  );
-};
-
-export default App;
+        // Initialize Lucide icons after rendering
+        setTimeout(() => lucide.createIcons(), 500);
+    </script>
+</body>
+</html>
